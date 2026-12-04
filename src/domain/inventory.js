@@ -180,3 +180,52 @@ export function joinWaitlist(store, { userId, tierId, quantity } = {}) {
   queue.enqueue({ userId, quantity });
   return { position: queue.size };
 }
+
+// ---------- publishing and the public list (Build 2) ----------
+
+export function publishEvent(store, eventId) {
+  const event = getEvent(store, eventId);
+  if (event.tierIds.length === 0) {
+    throw new DomainError(
+      ErrorCodes.INVALID_STATE,
+      'an event needs at least one ticket tier before it can be published',
+    );
+  }
+  event.status = 'published';
+  return event;
+}
+
+export function unpublishEvent(store, eventId) {
+  const event = getEvent(store, eventId);
+  event.status = 'draft';
+  return event;
+}
+
+// A flat, read-only summary of each event, ready to search, filter and sort.
+// cheapestPriceCents is null when the event has no tiers.
+export function listEventSummaries(store, { publishedOnly = true } = {}) {
+  const summaries = [];
+  for (const event of store.events.values()) {
+    if (publishedOnly && event.status !== 'published') continue;
+    let cheapestPriceCents = null;
+    let seatsLeftTotal = 0;
+    for (const tierId of event.tierIds) {
+      const tier = store.tiers.get(tierId);
+      if (cheapestPriceCents === null || tier.priceCents < cheapestPriceCents) {
+        cheapestPriceCents = tier.priceCents;
+      }
+      seatsLeftTotal += tier.capacity - tier.sold;
+    }
+    summaries.push({
+      id: event.id,
+      title: event.title,
+      city: event.city,
+      venue: event.venue,
+      date: event.date,
+      status: event.status,
+      cheapestPriceCents,
+      seatsLeft: seatsLeftTotal,
+    });
+  }
+  return summaries;
+}
