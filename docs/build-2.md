@@ -36,6 +36,11 @@
 
 ### S04: As an organizer, I want to publish and unpublish an event, so that I control when it goes public
 
+### Prompt 1: Build 2 prompt (docs/build-2.md)
+- **What I asked:** nothing
+- **What came back:** nothing
+- **What was wrong (or "nothing"):** nothing
+
 *Written by you, in pairs, during the Build 2 class. Add your three criteria here before you paste the AI prompt below.*
 
 ### S05: As an attendee, I want to search, filter and sort published events, so that I can find one I like

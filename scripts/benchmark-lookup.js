@@ -2,7 +2,7 @@ import { performance } from 'node:perf_hooks';
 import { newId, newReference } from '../src/domain/ids.js';
 
 // Double BOOKINGS and run again: which time grows, and which stays flat?
-const BOOKINGS = 100_000;
+const BOOKINGS = 400_000;
 const LOOKUPS = 500;
 
 const list = [];

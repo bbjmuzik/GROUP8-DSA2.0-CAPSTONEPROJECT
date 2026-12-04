@@ -11,9 +11,9 @@ Every time you give an AI tool a significant prompt, add an entry. Three lines e
 - **What was wrong (or "nothing"):**
 
 ### Prompt 2:
-- **What I asked:**
-- **What came back:**
-- **What was wrong (or "nothing"):**
+- **What I asked:** nothing
+- **What came back:** nothing
+- **What was wrong (or "nothing"):** nothing
 
 ## Build 3
 
